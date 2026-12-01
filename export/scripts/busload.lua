@@ -268,7 +268,7 @@ local function prompt(text)
   return io.read()
 end
 
-print_heading("CAN bus load")
+print("CAN bus load")
 
 print("Baud rate identifiers:")
 for i = 1, 14 do
