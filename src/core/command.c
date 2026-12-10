@@ -525,10 +525,14 @@ static void convert_token_to_uint(char* token, uint32* result)
         return;
     }
 
-    /* Check for hex format (0x or 0X prefix) */
+    /* Check for hex (0x and 0X prefix) and binary format (0b and 0B prefix) */
     if (token[0] == '0' && (token[1] == 'x' || token[1] == 'X'))
     {
         *result = (uint32)os_strtoul(token, NULL, 16);
+    }
+    else if (token[0] == '0' && (token[1] == 'b' || token[1] == 'B'))
+    {
+        *result = (uint32)os_strtoul(token, NULL, 2);
     }
     else
     {
